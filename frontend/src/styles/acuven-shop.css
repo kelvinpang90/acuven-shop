@@ -544,4 +544,8 @@ html[data-theme$="-dark"] .acs-admin, .acs-admin[data-mode="dark"] { --a-bg: #15
 .acs-admin__previewbar nav { display: flex; flex-wrap: wrap; gap: 4px; }
 .acs-admin__previewbar nav a { padding: 6px 10px; border-radius: 4px; color: var(--a-nav-muted); text-decoration: none; }
 .acs-admin__previewbar nav a[aria-current="page"] { background: rgba(255, 255, 255, 0.12); color: var(--a-on-nav); font-weight: 600; }
+/* 页签也可以是按钮（前端的预览页在内存里换页，2026-11-29）：去掉按钮自带的外边距、边框、底色与字体，样子同链接页签；禁用时不显示手形。 */
+.acs-admin__previewbar nav button { margin: 0; padding: 6px 10px; border: 0; border-radius: 4px; background: none; color: var(--a-nav-muted); font: inherit; cursor: pointer; }
+.acs-admin__previewbar nav button[aria-current="page"] { background: rgba(255, 255, 255, 0.12); color: var(--a-on-nav); font-weight: 600; }
+.acs-admin__previewbar nav button:disabled { cursor: default; }
 .acs-admin__previewbar .acs-admin__btn--secondary { margin-left: auto; color: var(--a-on-nav); border-color: var(--a-nav-muted); }

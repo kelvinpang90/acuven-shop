@@ -13,7 +13,7 @@
   - `frontend/src/router.test.tsx`：路由表断言加 `/admin/promotions/:id/preview` 与 `adminPromotionPreviewPath` 的网址；新增 `describe("memory router")`：里面的页面读到受控的位置、模式与段值，站内链接的 href 仍是前台路径；`navigate` 与 `replace` 只交给 `onNavigate`、浏览器历史记录一次也不写，到当前位置只回到顶部，`source` 为 `null`。
   - `frontend/src/App.test.tsx`：只在「labels every page as a demo」一条排除本路由（本页显示的是预览条与读到之后前台的演示横幅，不是 `admin.demo_banner`）；「只出现字典文字」等其余遍历断言照旧适用（读取中的预览条有 8 段字典文字，退出链接为站内链接）。
 - 偏离：
-  - 视觉稿 A12-states 的页签是 `<a>`，落实写法为按钮：设计系统只给 `.acs-admin__previewbar nav a` 写了页签的文字颜色、当前页签的底色与字重和圆角，按钮拿不到这些，按钮自身的底色与字体也要靠颜色与字体属性才能改；site.css 写不了，留给设计系统或之后的任务。
+  - 视觉稿 A12-states 的页签是 `<a>`，落实写法为按钮：设计系统只给 `.acs-admin__previewbar nav a` 写了页签的文字颜色、当前页签的底色与字重和圆角，按钮拿不到这些，按钮自身的底色与字体也要靠颜色与字体属性才能改；site.css 写不了，留给设计系统或之后的任务。（2026-11-29 已由设计系统的 `.acs-admin__previewbar nav button` 补上，site.css 的两条按钮规则随之删去，见 HANDOFF 0.99。）
   - 视觉稿的预览条没有写 `data-mode`；本页照后台框架给预览条与提示区设 `data-mode`（服务端渲染与首次渲染为浅色，挂载后随设备设置），前台部分照前台的 `STORE_MODE`。
   - `<nav>` 加了 `aria-label`，取字典已有的 `admin.preview`（视觉稿为 Preview pages，字典里没有这句）。
   - 「取商品期间页签禁用」按五个页签都禁用处理，免得取商品期间点了别的页签后又被换到详情。有商品级规则而 `sale=true` 列表取数失败时按「取数失败」不换页，不再改取最新列表。
